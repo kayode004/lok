@@ -1,0 +1,30 @@
+app = "replace-with-your-lokaeyte-app-name"
+primary_region = "jnb"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  APP_ENV = "production"
+  APP_DEBUG = "false"
+  APP_NAME = "LOKAEYTE"
+  LOG_CHANNEL = "stderr"
+  PORT = "80"
+  DB_CONNECTION = "mysql"
+  DB_PORT = "3306"
+  SESSION_DRIVER = "database"
+  SESSION_SECURE_COOKIE = "true"
+  CACHE_STORE = "database"
+  QUEUE_CONNECTION = "database"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  memory = "1gb"
+  cpu_kind = "shared"
+  cpus = 1
